@@ -23,6 +23,10 @@ Some help for further development.
   - `args='"@sel.path"'`
     <br>
 
+- **pos=indexof.:**
+  - `pos=indexof(str.replace(title.paste, '&', ''), 1)`
+
+
 ### Code Format/Style Conventions
 
 - **Property**
