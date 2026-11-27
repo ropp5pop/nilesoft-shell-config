@@ -1,36 +1,34 @@
 // --- Open Path -------------------------------------------------------------
-
 import $items + 'openpath.nss'
+import $items	+ 'saveclipboard.nss'
+import $mods  + 'viewpreset.nss'
+
+menu(mode="multiple" title="Edit With" expanded=1)
+{
+	import $mods + 'editwith.nss'
+}
+
 
 // --- Modules ---------------------------------------------------------------
 import $mods + 'devutil.nss'
 sep()
-
-import $mods + 'viewpreset.nss'
-
-
-// --- New 'Edit with' items -------------------------------------------------
-item(title='Edit with VSCodium' type='file' vis=$mkeyANYM1
-	where=sel.file.ext != '.lnk' && path.exists($cmd_vscodium)
-	image pos=1 sep=before
-	cmd=$cmd_vscodium
-	args='"@sel.path"')
-
-item(title='Edit with Notepad++' type='file' vis=$mkeyANYM1
-	where=sel.file.ext != '.lnk' && path.exists($cmd_npp)
-	image pos=2 sep=after
-	cmd=$cmd_npp
-	args='"@sel.path"')
-
+import $mods + 'onedrive.nss'
 
 // --- Menus -----------------------------------------------------------------
 menu(mode="multiple" title="Pin/Unpin" image=icon.pin vis=$mkeySC)
 {
+	item(
+		title='Pin to Start'
+		type='file|dir|drive|namespace'
+		image=icon.pin_to_start
+		where=path.exists($pinstart)
+		cmd='powershell.exe'
+		args='-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File "' + $pinstart + '" "@sel.path"'
+	)
 }
 
-menu(mode="multiple" menu="view" expanded=1)
+menu(mode="multiple" menu="view" expanded=1 pos=1)
 {
-	sep()
 	import $mods + 'advprefs.nss'
 }
 
@@ -38,9 +36,9 @@ menu(mode="multiple" menu="view" expanded=1)
 // --- New menu - Manage -----------------------------------------------------
 menu(title='Manage' type='file|dir|drive|namespace|back' mode="multiple" 
 	where=sel.count>0
-	image=\uE253 sep=none)
+	image=\uE253)
 {
-	// import $mods + 'path.nss'
+	import $mods + 'path.nss'
 	import $mods + 'terminal.nss'
 	sep()
 	item(type='file|dir|back.dir|drive' title='Take Ownership' image=[\uE194, #bb2233] admin vis=$mkeyANY
@@ -53,7 +51,7 @@ menu(title='Manage' type='file|dir|drive|namespace|back' mode="multiple"
 // --- New menu - Tools ------------------------------------------------------
 menu(title='Tools' type='file|dir|drive|namespace|back' mode="multiple"
 	where=sel.count>0
-	image=[\uE0F6, #ffbb22] sep=none vis=$mkeySC)
+	image=[\uE0F6, #ffbb22] vis=$mkeySC)
 {
 	import $mods + 'rename.nss'
 	
@@ -71,12 +69,7 @@ menu(mode="multiple" title=title.more_options image=icon.more_options sep=above)
 // --- New menu - New --------------------------------------------------------
 menu(mode="single" type='back' title='New'  image=[\uE17A, #4cc2ff] sep=after vis=!$mkeyANYM1)
 {
-	item(title='Folder (ymd_HM)'  cmd=io.dir.create('@(dt)')  image=icon.new_folder)
-	sep()
-	item(title='.txt'		cmd=io.file.create('@(dt).txt')   image=icon.new_file)
-	item(title='.xml'		cmd=io.file.create('@(dt).xml')		image=icon.new_file)
-	item(title='.json'	cmd=io.file.create('@(dt).json')	image=icon.new_file)
-	sep()
+	import $mods + 'create.nss'
 	import $mods + 'shortcut.nss'
 }
 

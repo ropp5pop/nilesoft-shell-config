@@ -19,6 +19,14 @@ remove(mode=mode.multiple
     id.restore_previous_versions,
     id.set_as_desktop_background,
     id.share,
-    id.troubleshoot_compatibility
+    id.troubleshoot_compatibility,
+    id.open_folder_location,
+    id.open_file_location,
+    id.copy,
+    id.cut,
+    id.paste,
+    id.undo,
+    id.paste,
+    id.paste_shortcut
   )
 )
