@@ -12,5 +12,18 @@ if ([string]::IsNullOrWhiteSpace($name)) { $name = $default }
 
 $shell = New-Object -ComObject WScript.Shell
 $shortcut = $shell.CreateShortcut((Join-Path $Directory "$name.lnk"))
-$shortcut.TargetPath = $target
+
+# Check if target is a complex command (e.g. contains cmd.exe /c or arguments)
+if ($target -match 'cmd\.exe' -or $target -match 'powershell\.exe' -or $target -match ' /') {
+    # Split the executable binary from its arguments for WScript.Shell
+    if ($target -match '^(".*?"|\S+)\s+(.*)$') {
+        $shortcut.TargetPath = $Matches[1].Trim('"')
+        $shortcut.Arguments = $Matches[2]
+    } else {
+        $shortcut.TargetPath = $target
+    }
+} else {
+    $shortcut.TargetPath = $target
+}
+
 $shortcut.Save()
