@@ -3,6 +3,9 @@ import $items + 'openpath.nss'
 import $items	+ 'saveclipboard.nss'
 import $mods  + 'viewpreset.nss'
 
+import $mods  + 'shllnk.nss'
+
+
 menu(mode="multiple" title="Edit With" expanded=1)
 {
 	import $mods + 'editwith.nss'

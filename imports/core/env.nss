@@ -19,11 +19,13 @@ $items  = '@app.dir\imports\features\modules\items\'
 $scrpt  = '@app.dir\imports\features\modules\scripts\'
 
 // Scripts
-$nvcnt  = path.combine($scrpt, 'nvcnt.ps1')
-$short  = path.combine($scrpt, 'shortcut.ps1')
-$viewps = path.combine($scrpt, 'viewpreset.ps1')
+$nvcnt    = path.combine($scrpt, 'nvcnt.ps1')
+$short    = path.combine($scrpt, 'shortcut.ps1')
+$viewps   = path.combine($scrpt, 'viewpreset.ps1')
 $shxblk   = path.combine($scrpt, 'shxblk.ps1')
 $pinstart = path.combine($scrpt, 'pinstart.ps1')
+$shllnk   = path.combine($scrpt, 'shllnk.ps1')
+
 
 // Data
 $views_ini = path.combine($mods, 'views.ini')
