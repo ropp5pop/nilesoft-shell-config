@@ -26,26 +26,24 @@ $menu_od_external_mod = false
 
 
 menu(title=menu_od_name mode='multiple' where=!menu_od_external_mod image=\uE09C
-		vis=$mkeySC) 
+	vis=$mkeySC) 
 { 
-// OneDrive "Folder Colors" shell extension: block / unblock
-item(title='Block OneDrive Folder Colors' 
-  where=!reg.exists($reg_shxblk, '{5250E46F-BB09-D602-5891-F476DC89B700}')
-  admin=true
-  cmd='powershell.exe'
-  args='-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $shxblk + '" -Guid "{5250E46F-BB09-D602-5891-F476DC89B700}" -Name "[OneDrive] Folder Colors"')
-
-item(title='Unblock OneDrive Folder Colors' 
-  where=reg.exists($reg_shxblk, '{5250E46F-BB09-D602-5891-F476DC89B700}')
-  admin=true
-  cmd='powershell.exe'
-  args='-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $shxblk + '" -Guid "{5250E46F-BB09-D602-5891-F476DC89B700}" -Unblock')
-
-
-
+	// OneDrive "Folder Colors" shell extension: block / unblock
+	item(title='Block OneDrive Folder Colors' 
+		where=!reg.exists($reg_shxblk, '{5250E46F-BB09-D602-5891-F476DC89B700}')
+		admin=true
+		cmd='powershell.exe'
+		args='-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $shxblk + '" -Guid "{5250E46F-BB09-D602-5891-F476DC89B700}" -Name "[OneDrive] Folder Colors"')
+	
+	item(title='Unblock OneDrive Folder Colors' 
+		where=reg.exists($reg_shxblk, '{5250E46F-BB09-D602-5891-F476DC89B700}')
+		admin=true
+		cmd='powershell.exe'
+		args='-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + $shxblk + '" -Guid "{5250E46F-BB09-D602-5891-F476DC89B700}" -Unblock')
+	
+	
+	
 }
-
-
 
 
 // "FileSync.LocalizedResources.dll" can be in different locations, use for path_od_dll one of the following
@@ -68,43 +66,43 @@ $is_obp = str.contains(sel, path_od_dir)
 $is_obv = str.equals(sel, path_od_vlt)
 
 modify(menu=menu_od_name image=icon.share where=!is_obp && this.title==
-  // "&Share"
-  eval(str.res(path_od_dll, -9622)))
+	// "&Share"
+	eval(str.res(path_od_dll, -9622)))
 modify(menu=menu_od_name image=svg_od_win where= is_obp && this.title(
-    // "&Share"
-    eval(str.res(path_od_dll, -9622)),
-    // "Copy Link"
-    eval(str.res(path_od_dll, -9649))
-  ))
+		// "&Share"
+		eval(str.res(path_od_dll, -9622)),
+		// "Copy Link"
+		eval(str.res(path_od_dll, -9649))
+	))
 
 modify(menu=menu_od_name image=svg_od_win where= this.title==
-  // "&Move to OneDrive"
-  eval(str.res(path_od_dll, -9643)))
+	// "&Move to OneDrive"
+	eval(str.res(path_od_dll, -9643)))
 modify(menu=menu_od_name image=svg_od_win where= is_obp && this.title(
-    // "&Always keep on this device" - pinned
-    eval(str.res(path_od_dll, -9637)), eval(str.res(path_od_dll, -9637).trimstart('&')),
-    // "Archive", "Reactivate"
-    eval(str.res(path_od_dll, -53050)), eval(str.res(path_od_dll, -53051)),
-    // "&Free up space"
-    eval(str.res(path_od_dll, -9636)), eval(str.res(path_od_dll, -9636).trimstart('&')),
-    // "&View online"
-    eval(str.res(path_od_dll, -9618)),
-    // "&Version history"
-    eval(str.res(path_od_dll, -9642)),
-    // "Manage access"
-    eval(str.res(path_od_dll, -9650)),
-    // "Manage OneDrive backup"
-    eval(str.res(path_od_dll, -9645)),
-    // "View sync &problems"
-    eval(str.res(path_od_dll, -9619)),
-    // "Settings"
-    eval(str.res(path_od_dll, -9638)),
-    // "Folder color"
-    eval(str.res(path_od_dll, -53002))
-  ))
+		// "&Always keep on this device" - pinned
+		eval(str.res(path_od_dll, -9637)), eval(str.res(path_od_dll, -9637).trimstart('&')),
+		// "Archive", "Reactivate"
+		eval(str.res(path_od_dll, -53050)), eval(str.res(path_od_dll, -53051)),
+		// "&Free up space"
+		eval(str.res(path_od_dll, -9636)), eval(str.res(path_od_dll, -9636).trimstart('&')),
+		// "&View online"
+		eval(str.res(path_od_dll, -9618)),
+		// "&Version history"
+		eval(str.res(path_od_dll, -9642)),
+		// "Manage access"
+		eval(str.res(path_od_dll, -9650)),
+		// "Manage OneDrive backup"
+		eval(str.res(path_od_dll, -9645)),
+		// "View sync &problems"
+		eval(str.res(path_od_dll, -9619)),
+		// "Settings"
+		eval(str.res(path_od_dll, -9638)),
+		// "Folder color"
+		eval(str.res(path_od_dll, -53002))
+	))
 // Storage %d%% full - Upgrade (tested with english language only)
 modify(menu=menu_od_name where= str.contains(this.title, eval(str.left(str.res(path_od_dll, -51550), str.find(str.res(path_od_dll, -51550), '%d%')))) and
-  str.contains(this.title, eval(str.right(str.res(path_od_dll, -51550), str.len(str.res(path_od_dll, -51550)) - str.find(str.res(path_od_dll, -51550), '%d%') - 3))))
+	str.contains(this.title, eval(str.right(str.res(path_od_dll, -51550), str.len(str.res(path_od_dll, -51550)) - str.find(str.res(path_od_dll, -51550), '%d%') - 3))))
 // "Lock %1"; "Unlock %1" (tested with english language only)
 modify(menu=menu_od_name image=svg_od_win where= is_obv find='@str.replace(eval(str.res(path_od_dll, -9639)),'%1','*')||@str.replace(eval(str.res(path_od_dll, -9640)),'%1','*')')
 
