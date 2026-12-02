@@ -1,5 +1,6 @@
-// Helpers for nss
-menu(type='*' mode='single' title='DEV Helpers' image=$svg_sq16 vis=$mkeySC)
+// --- Development Helpers ---------------------------------------------------
+// --- Using 'RightCTRL' as modifier.
+menu(type='*' mode='single' title='DEV Helpers' image=$svg_sq16 vis=key.rctrl())
 {
   item(title=wnd.name image=$svg_sq12)
   sep
