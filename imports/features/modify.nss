@@ -11,7 +11,7 @@ modify(mode=mode.multiple vis=$mkeyANY
   pos=1 menu=title.more_options)
 
 // Menu - View
-modify(find="View" vis=$mkeyANYM1 && !$mkeySC pos=1)
+modify(find="View" vis=$mkeyANYM1 && !$mkeySC pos=indexof(str.replace("Open Path", '&', ''), 1))
 modify(find="Group by|Sort by" vis=$mkeyANYM1 menu="view" sep=before)
 
 // Menu - Pin/Unpin
